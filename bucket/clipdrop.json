@@ -11,7 +11,7 @@
     },
     "innosetup": true,
     "shortcuts": [["ClipDrop.exe", "ClipDrop"]],
-    "notes": "ClipDrop updates itself from Settings; 'scoop update clipdrop' works too.",
+    "notes": "Update ClipDrop with: scoop update clipdrop",
     "checkver": {
         "github": "https://github.com/FrankRight/clipdrop-releases"
     },
