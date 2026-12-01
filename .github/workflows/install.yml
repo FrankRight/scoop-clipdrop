@@ -1,0 +1,36 @@
+# Installs ClipDrop with Scoop on a clean Windows machine, from this bucket's manifest, and checks the installed app
+# runs with everything it needs (ClipDrop.exe --check: its player, FFmpeg, ffprobe, Deno and yt-dlp).
+name: Install
+
+on:
+  push:
+    branches: [main]
+    paths: ["bucket/**", ".github/workflows/install.yml"]
+  pull_request:
+    paths: ["bucket/**", ".github/workflows/install.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scoop
+        run: |
+          Invoke-RestMethod https://get.scoop.sh -OutFile install.ps1
+          .\install.ps1 -RunAsAdmin
+          "$env:USERPROFILE\scoop\shims" | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
+      - name: Install ClipDrop
+        run: scoop install .\bucket\clipdrop.json
+      - name: Check the installed app
+        run: |
+          $app = scoop prefix clipdrop
+          $p = Start-Process "$app\ClipDrop.exe" -ArgumentList '--check', "$env:RUNNER_TEMP\check.json" -Wait -PassThru
+          Get-Content "$env:RUNNER_TEMP\check.json"
+          if ($p.ExitCode -ne 0) { throw "ClipDrop --check failed" }
