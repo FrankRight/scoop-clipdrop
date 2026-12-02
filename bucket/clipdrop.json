@@ -1,16 +1,21 @@
 {
-    "version": "2.0.8",
+    "version": "3.0.0",
     "description": "Free, ad-free app that saves videos and music from YouTube, TikTok, Instagram, Facebook and X as MP4 or MP3.",
     "homepage": "https://clip-drop.xyz",
     "license": "Freeware",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/FrankRight/clipdrop-releases/releases/download/v2.0.8/ClipDrop-Setup-2.0.8.exe",
-            "hash": "29b160e2203bc426b332f648b5b6b66e6737727bc8c2c3a0027dd7815d5430e1"
+            "url": "https://github.com/FrankRight/clipdrop-releases/releases/download/v3.0.0/ClipDrop-Setup-3.0.0.exe",
+            "hash": "c8e9017d7e48430a2ee991447558a8c5293cbcc2f61dba5661470822e00b95dc"
         }
     },
     "innosetup": true,
-    "shortcuts": [["ClipDrop.exe", "ClipDrop"]],
+    "shortcuts": [
+        [
+            "ClipDrop.exe",
+            "ClipDrop"
+        ]
+    ],
     "notes": "Update ClipDrop with: scoop update clipdrop",
     "checkver": {
         "github": "https://github.com/FrankRight/clipdrop-releases"
